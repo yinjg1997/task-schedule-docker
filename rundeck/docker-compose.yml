@@ -1,0 +1,41 @@
+services:
+  rundeck:
+    image: rundeck/rundeck:5.19.0
+    container_name: rundeck-server
+    restart: always
+    user: root
+    ports:
+      - "4440:4440"
+    environment:
+      RUNDECK_GRAILS_URL: http://localhost:4440
+      RUNDECK_SERVER_ADDRESS: 0.0.0.0
+      RUNDECK_ADMIN_USER: admin
+      RUNDECK_ADMIN_PASSWORD: admin
+      RUNDECK_I18N_DEFAULTLOCALE: zh_CN
+      TZ: Asia/Shanghai
+      JAVA_OPTS: -Duser.timezone=Asia/Shanghai
+    volumes:
+      - ./data:/home/rundeck/server/data
+      - ./logs:/home/rundeck/var/logs
+      - ./ssh:/home/rundeck/.ssh
+      - ./nodes.yaml:/home/rundeck/nodes.yaml
+    entrypoint: >
+      sh -c "
+        mkdir -p /home/rundeck/.ssh &&
+        chown 1000:1000 /home/rundeck/.ssh &&
+        chmod 700 /home/rundeck/.ssh &&
+        if [ ! -f /home/rundeck/.ssh/id_rsa ]; then
+          su -s /bin/sh -c \"ssh-keygen -t rsa -b 4096 -f /home/rundeck/.ssh/id_rsa -N ''\" rundeck &&
+          echo 'SSH key generated.';
+        else
+          echo 'SSH key already exists, skipping.';
+        fi &&
+        chown 1000 /home/rundeck/.ssh/id_rsa &&
+        chown 1000 /home/rundeck/.ssh/id_rsa.pub &&
+        /home/rundeck/docker-lib/entry.sh
+      "
+
+volumes:
+  rundeck_data:
+  rundeck_logs:
+  rundeck_ssh:

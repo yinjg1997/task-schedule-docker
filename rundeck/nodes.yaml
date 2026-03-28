@@ -1,0 +1,9 @@
+spider-node:
+  nodename: spider-node
+  hostname: host.docker.internal
+  username: yin
+  ssh-keypath: /home/rundeck/.ssh/id_rsa
+  description: 爬虫物理机
+  tags: spider
+  python_bin: /Users/yin/miniconda3/envs/flms_scrapy/bin/python3
+  project_dir: /Users/yin/Documents/codes/flms_scrapy
