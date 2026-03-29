@@ -1,7 +1,7 @@
-version: '3.8'
 services:
   master:
     image: crawlabteam/crawlab
+    entrypoint: [ "/bin/bash", "/entrypoint.sh" ]
     container_name: crawlab_master
     restart: always
     environment:
@@ -13,10 +13,10 @@ services:
       CRAWLAB_MONGO_PASSWORD: "TLuG7AfJ38A6"
       CRAWLAB_MONGO_AUTHSOURCE: "admin"
     volumes:
+      - "./entrypoint.sh:/entrypoint.sh"
       - ".data/opt/.crawlab/master:/root/.crawlab"
       - ".data/opt/crawlab/master:/data"
       - ".data/var/crawlab/log:/var/log/crawlab"
-      - "/Users/yin/Documents/codes/flms_scrapy:/app/spiders/flms_scrapy"
     ports:
       - "8080:8080"
     depends_on:
