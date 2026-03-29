@@ -18,7 +18,7 @@ services:
       - ./data:/home/rundeck/server/data
       - ./logs:/home/rundeck/var/logs
       - ./ssh:/home/rundeck/.ssh
-      - ./nodes.yaml:/home/rundeck/nodes.yaml
+      - ./nodes:/home/rundeck/nodes
     entrypoint: >
       sh -c "
         mkdir -p /home/rundeck/.ssh &&
